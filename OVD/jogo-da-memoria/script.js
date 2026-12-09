@@ -21,25 +21,21 @@
     game: document.getElementById('screen-game'),
     win: document.getElementById('screen-win'),
     lose: document.getElementById('screen-lose'),
-    video: document.getElementById('screen-video'),
   };
   const board = document.getElementById('board');
   const confetti = document.getElementById('confetti');
   const timerText = document.getElementById('timer-text');
   const timerLabel = document.getElementById('timer-label');
   const timerPill = document.querySelector('.timer-pill');
-  const video = document.getElementById('attract-video');
   const introTempo = document.getElementById('intro-tempo');
 
   const ranges = {
     jogo: document.getElementById('rng-jogo'),
     preparacao: document.getElementById('rng-preparacao'),
-    inatividade: document.getElementById('rng-inatividade'),
   };
   const values = {
     jogo: document.getElementById('val-jogo'),
     preparacao: document.getElementById('val-preparacao'),
-    inatividade: document.getElementById('val-inatividade'),
   };
 
   let config = loadConfig();
@@ -78,10 +74,6 @@
   }
 
   function syncValue(key) {
-    if (key === 'inatividade') {
-      values.inatividade.textContent = window.OVDGlobalConfig.formatInatividade(parseInt(ranges.inatividade.value, 10));
-      return;
-    }
     values[key].textContent = parseInt(ranges[key].value, 10) + 's';
   }
 
@@ -93,7 +85,6 @@
   function openConfig() {
     ranges.jogo.value = config.jogo;
     ranges.preparacao.value = config.preparacao;
-    ranges.inatividade.value = window.OVDGlobalConfig.load().inatividade;
     Object.keys(ranges).forEach(syncValue);
     showScreen('config');
   }
@@ -105,28 +96,6 @@
     screens[name].classList.add('active');
   }
 
-  /* ---------- INATIVIDADE / VIDEO DE ATRACAO ---------- */
-  /* Tempo de inatividade e compartilhado com os outros jogos (OVDGlobalConfig). */
-
-  const attract = window.OVDAttract.create({
-    video,
-    isPaused: () => screens.config.classList.contains('active'), // nao interrompe o operador mexendo nas configuracoes
-    onEnter: () => {
-      clearInterval(timerId);
-      lockBoard = true;
-      showScreen('video');
-    },
-    onExit: () => showScreen('intro'),
-  });
-
-  function onActivity() {
-    if (screens.video.classList.contains('active')) attract.stop();
-    else attract.reset();
-  }
-
-  ['pointerdown', 'keydown'].forEach(ev => {
-    document.addEventListener(ev, onActivity, true);
-  });
 
   /* ---------- CONFETE (tela de vitoria) ---------- */
 
@@ -295,9 +264,7 @@
       preparacao: clampInt(ranges.preparacao.value, 'preparacao'),
     };
     saveConfig(config);
-    window.OVDGlobalConfig.save({ inatividade: ranges.inatividade.value });
     paintIntro();
-    attract.reset();
     showScreen('intro');
   });
 
@@ -306,5 +273,4 @@
   document.getElementById('btn-finish-lose').addEventListener('click', () => showScreen('intro'));
 
   paintIntro();
-  attract.reset();
 })();

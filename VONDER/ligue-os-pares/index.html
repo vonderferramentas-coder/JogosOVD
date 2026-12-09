@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#FDBE0F">
+<title>Ligue os Pares VONDER</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../jogo-da-memoria/style.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../settings.css?v=7">
+<script src="../totem-scale.js"></script>
+<script src="../pwa.js" defer></script>
+<link rel="stylesheet" href="../theme.css?v=27">
+<link rel="stylesheet" href="../gate.css?v=1">
+<link rel="stylesheet" href="../fonts.css">
+</head>
+<body data-settings-page="linkpairs">
+<div class="app-frame">
+
+  <!-- TELA 1: ABERTURA -->
+  <section id="screen-intro" class="screen active">
+    <a class="back-link" href="../index.html">‹ Voltar</a>
+    <img class="intro-top" src="../assets/screens/abertura_top.png" alt="">
+    <div class="intro-box">
+      <h1 class="intro-title">BEM-VINDO!</h1>
+      <p class="intro-subtitle">Puxe o cabo e conecte<br>o que combina!</p>
+      <button id="btn-start" class="btn-yellow">Vamos jogar!</button>
+      <div class="intro-rules">
+        <p><span class="rule-icon ic ic-trophy"></span> Ligue todos os pares para vencer.</p>
+        <p id="link-time-rule"><span class="rule-icon ic ic-time"></span> Você terá 30 segundos para ligar os pares.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TELA 2: JOGO -->
+  <section id="screen-game" class="screen">
+    <a class="back-link" href="../index.html">‹ Voltar</a>
+    <div class="timer-pill">
+      <span class="timer-icon ic ic-time"></span>
+      <span id="timer-text">00:30</span>
+    </div>
+    <p id="hint" class="link-hint">Arraste o cabo até a tomada certa</p>
+    <div class="link-titles"><span id="title-left"></span><span id="title-right"></span></div>
+
+    <div id="board" class="link-board">
+      <div id="col-left" class="link-col"></div>
+      <div id="col-right" class="link-col"></div>
+      <svg id="cables" aria-hidden="true"></svg>
+      <div id="hand" class="hand" hidden>
+        <svg viewBox="0 0 24 24"><path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V10l5.2 1.1a2 2 0 0 1 1.6 2.2l-.7 5.4A3.8 3.8 0 0 1 14.3 22h-2.1a4 4 0 0 1-3-1.4L5 15.8a1.6 1.6 0 0 1 2.3-2.2L9 15z"/></svg>
+      </div>
+    </div>
+
+    <div class="stripe-bar"></div>
+    <img class="footer-logo" src="../assets/screens/footer_logo_preto.png" alt="É bom trabalhar com VONDER">
+  </section>
+
+  <!-- TELA 3: VITÓRIA -->
+  <section id="screen-win" class="screen" style="background-image:url('../assets/screens/ganhou.png');">
+    <button id="btn-finish-win" class="hit-area" aria-label="Finalizar"></button>
+  </section>
+
+  <!-- TELA 4: DERROTA -->
+  <section id="screen-lose" class="screen" style="background-image:url('../assets/screens/perdeu.jpg');">
+    <div class="result-overlay">
+      <h2>AH, QUE PENA!</h2>
+      <h3>NÃO FOI DESSA VEZ!</h3>
+      <p>Não desista, tente novamente!</p>
+    </div>
+    <button id="btn-finish-lose" class="hit-area" aria-label="Finalizar"></button>
+  </section>
+
+</div>
+<script src="../settings.js?v=18"></script>
+<script src="../intro.js?v=11" defer></script>
+<script src="../visitor.js?v=5"></script>
+<script src="../pool.js?v=1"></script>
+<script src="../sound.js?v=1"></script>
+<script src="../gate.js?v=3"></script>
+<script src="../time-up.js"></script>
+<script src="script.js?v=20"></script>
+</body>
+</html>

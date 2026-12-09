@@ -1,0 +1,12 @@
+{
+  "name": "Jogos TOTEM",
+  "short_name": "Jogos TOTEM",
+  "description": "Jogos interativos para totens: Feira Grandes Marcas, FG e VONDER.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#16181d",
+  "theme_color": "#16181d",
+  "icons": [{ "src": "OVD/assets/screens/logo-feiragrandesmarcas.png", "sizes": "900x840", "type": "image/png", "purpose": "any" }]
+}

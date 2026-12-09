@@ -1,0 +1,10 @@
+.tools/
+node_modules/
+dist/
+assets/screens/*.psd
+
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk

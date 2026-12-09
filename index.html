@@ -3,49 +3,112 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Jogos VONDER</title>
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#16181d">
+<title>Jogos TOTEM</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+@font-face { font-family: 'Swis721 Cn BT'; src: url('FG/assets/Fontes/Swis721 Cn BT Roman.ttf'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'Swis721 Cn BT'; src: url('FG/assets/Fontes/Swis721 Cn BT Italic.ttf'); font-weight: 400; font-style: italic; }
+@font-face { font-family: 'Swis721 Cn BT'; src: url('FG/assets/Fontes/Swis721 Cn BT Bold.ttf'); font-weight: 700; font-style: normal; }
+@font-face { font-family: 'Swis721 Cn BT'; src: url('FG/assets/Fontes/Swis721 Cn BT Bold Italic.ttf'); font-weight: 700; font-style: italic; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+html, body { height: 100%; background: #000; font-family: 'Swis721 Cn BT', 'Arial Narrow', sans-serif; font-style: italic; letter-spacing: -0.02em; }
+body { display: flex; align-items: center; justify-content: center; }
+
+/* --u = 1% da largura do quadro 9:16 (definido por JS, igual em qualquer navegador) */
+.app-frame {
+  --u: 5.4px;
+  position: relative;
+  width: calc(var(--u) * 100);
+  height: calc(var(--u) * 100 * 16 / 9);
+  background: radial-gradient(circle at 50% 30%, #2a2e37 0%, #16181d 70%);
+  overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: calc(var(--u) * 4); padding: 0 calc(var(--u) * 8);
+}
+h1 { color: #fff; font-size: calc(var(--u) * 9.4); font-weight: 700; text-align: center; line-height: 1; }
+.sub { color: #d0d3db; font-size: calc(var(--u) * 4.6); text-align: center; margin-bottom: calc(var(--u) * 3); font-weight: 400; }
+
+.empresa {
+  position: relative;
+  width: 70%;
+  height: calc(var(--u) * 20);
+  display: flex; align-items: center; justify-content: center;
+  background: #fff; border: 0; border-radius: calc(var(--u) * 4);
+  cursor: pointer;
+  transition: transform .12s ease;
+}
+.empresa:active { transform: scale(.96); }
+.empresa img { max-height: 66%; max-width: 60%; object-fit: contain; }
+.empresa[data-empresa="VONDER"] img { max-width: 50%; }
+.empresa.padrao { outline: calc(var(--u) * 1.2) solid #2FB36B; outline-offset: calc(var(--u) * 1.2); }
+.empresa .tag {
+  display: none;
+  position: absolute; top: calc(var(--u) * 2.4); left: calc(var(--u) * 3);
+  background: #2FB36B; color: #fff; font-size: calc(var(--u) * 3.6); font-weight: 700; font-style: italic;
+  padding: calc(var(--u) * .8) calc(var(--u) * 3); border-radius: 999px;
+}
+.empresa.padrao .tag { display: block; }
+</style>
 </head>
 <body>
 <div class="app-frame">
+  <h1>ESCOLHA A EMPRESA</h1>
+  <p class="sub">Selecione a versão dos jogos deste totem.</p>
 
-  <section id="screen-select" class="screen active">
-    <img class="intro-top" src="assets/screens/abertura_top.png" alt="">
-    <div class="select-box">
-      <h1 class="select-title">ESCOLHA SEU JOGO!</h1>
-      <p class="select-subtitle">Desafie sua mente e concorra<br>a brindes VONDER!</p>
-
-      <a class="game-card" href="jogo-da-memoria/">
-        <span class="game-icon">🧠</span>
-        <span class="game-text">
-          <span class="game-name">Jogo da Memória</span>
-          <span class="game-desc">Encontre todos os pares e vença o tempo.</span>
-        </span>
-        <span class="game-arrow">›</span>
-      </a>
-
-      <a class="game-card" href="caca-palavras/">
-        <span class="game-icon">🔍</span>
-        <span class="game-text">
-          <span class="game-name">Caça-Palavras</span>
-          <span class="game-desc">Ache as palavras escondidas na grade.</span>
-        </span>
-        <span class="game-arrow">›</span>
-      </a>
-
-      <a class="game-card" href="quiz/">
-        <span class="game-icon">❓</span>
-        <span class="game-text">
-          <span class="game-name">Quiz VONDER</span>
-          <span class="game-desc">Responda 3 perguntas sobre a marca.</span>
-        </span>
-        <span class="game-arrow">›</span>
-      </a>
-    </div>
-    <div class="stripe-bar"></div>
-    <img class="footer-logo" src="assets/screens/footer_logo.png" alt="É bom trabalhar com VONDER">
-  </section>
-
+  <button class="empresa" data-empresa="OVD" aria-label="Feira Grandes Marcas">
+    <span class="tag">PADRÃO</span>
+    <img src="assets/logo-feira.png" alt="Feira Grandes Marcas">
+  </button>
+  <button class="empresa" data-empresa="FG" aria-label="FG">
+    <span class="tag">PADRÃO</span>
+    <img src="assets/logo-fg.png" alt="FG">
+  </button>
+  <button class="empresa" data-empresa="VONDER" aria-label="VONDER">
+    <span class="tag">PADRÃO</span>
+    <img src="assets/logo-vonder.png" alt="VONDER">
+  </button>
 </div>
+
+<script>
+(() => {
+  const frame = document.querySelector('.app-frame');
+  const ajustar = () => {
+    const w = Math.min(innerWidth, innerHeight * 9 / 16);
+    frame.style.setProperty('--u', (w / 100) + 'px');
+  };
+  ajustar(); addEventListener('resize', ajustar);
+
+  const KEY = 'totem_empresa';
+  const SESSION_KEY = 'totem_empresa_ok';
+  const VALIDAS = ['OVD', 'FG', 'VONDER'];
+
+  const get = (store, k) => { try { return store.getItem(k); } catch (e) { return null; } };
+  const set = (store, k, v) => { try { store.setItem(k, v); } catch (e) { /* file:// */ } };
+
+  let padrao = get(localStorage, KEY);
+  if (!VALIDAS.includes(padrao)) padrao = null;
+
+  const trocar = new URLSearchParams(location.search).has('trocar');
+  const entrar = emp => { location.replace(emp + '/index.html'); };
+
+  // Mesma sessao e ja escolhida: vai direto (so volta aqui pelas configuracoes, com ?trocar)
+  if (padrao && !trocar && get(sessionStorage, SESSION_KEY)) { entrar(padrao); return; }
+
+  document.querySelectorAll('.empresa').forEach(btn => {
+    if (btn.dataset.empresa === padrao) btn.classList.add('padrao');
+    btn.addEventListener('click', () => {
+      set(localStorage, KEY, btn.dataset.empresa);
+      set(sessionStorage, SESSION_KEY, '1');
+      entrar(btn.dataset.empresa);
+    });
+  });
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+})();
+</script>
 </body>
 </html>

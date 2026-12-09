@@ -1,0 +1,61 @@
+/* Complementa ../jogo-da-memoria/style.css */
+#screen-game { gap: 0; padding-top: 4%; }
+.link-hint { margin: 32px 0 0; font-size: 17px; }
+.progress { margin: 6px 0 0; color: var(--yellow); font-size: 18px; font-weight: 700; }
+
+.stage { flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; }
+.item {
+  position: relative;
+  z-index: 3;
+  width: 230px;
+  padding: 12px;
+  border-radius: 16px;
+  background: #fff;
+  color: #111;
+  text-align: center;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.1;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.item img { display: block; width: 100%; height: 190px; object-fit: contain; margin-bottom: 8px; pointer-events: none; }
+.item.back { transition: transform .25s ease; }
+.item.enter { animation: enter .25s ease-out; }
+@keyframes enter { from { opacity: 0; transform: scale(.8); } }
+
+.boxes { width: 92%; display: flex; gap: 10px; margin-bottom: 18px; }
+.box {
+  flex: 1;
+  min-width: 0;
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 4px 8px;
+  border: 2px dashed #55554d;
+  border-radius: 14px;
+  background: #181816;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.05;
+  cursor: pointer;
+}
+.box > svg { width: 38px; height: 38px; flex: 0 0 auto; fill: none; stroke: var(--yellow); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.box > span { min-height: 36px; display: flex; align-items: center; text-align: center; }
+.box .placed { display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 4px; }
+.box .placed img { width: 28px; height: 28px; object-fit: contain; border-radius: 5px; background: #fff; }
+.box.over { border-color: var(--yellow); background: #2a2610; }
+.box.right { border-color: #3ecf63; border-style: solid; background: #14301d; }
+.box.wrong { border-color: #ff4d4d; border-style: solid; background: #3a1616; }
+.boxes.four .box { font-size: 14px; }
+.boxes.four .placed { gap: 2px; }
+.boxes.four .placed img { width: 24px; height: 24px; }
+.box.answer { border: 3px solid var(--yellow); background: #3a3210; animation: answer .6s ease-in-out infinite alternate; }
+@keyframes answer { to { box-shadow: 0 0 22px var(--yellow); } }
+.app-frame .link-hint b { color: var(--yellow); }
+.penalty { position: absolute; top: 28px; left: calc(50% + 72px); z-index: 5; color: #ff4d4d; font-size: 26px; font-weight: 700; animation: penalty .9s ease-out forwards; }
+@keyframes penalty { to { transform: translateY(26px); opacity: 0; } }

@@ -1,0 +1,23 @@
+/* Complementa ../jogo-da-memoria/style.css */
+#screen-game { padding-top: 4%; }
+.stop-hint { margin: 12px 24px 0; color: #1b1b1a; font-size: 20px; font-weight: 700; text-align: center; line-height: 1.15; }
+.stop-stage { position: relative; width: 400px; height: 364px; margin-top: 14px; flex: 0 0 auto; background: radial-gradient(circle at 50% 50%, #fff 0, rgba(255,255,255,0) 70%); }
+.stop-stage .prod { position: absolute; inset: 0; pointer-events: none; filter: drop-shadow(0 4px 7px rgba(0,0,0,.28)); }
+.stop-stage img { position: absolute; display: block; pointer-events: none; }
+.stop-stage img.piece { will-change: transform; z-index: 2; }
+/* acerto: contorno verde em volta do produto inteiro; erro: contorno vermelho só nas peças fora do lugar */
+.stop-stage.ok .prod { filter: drop-shadow(0 0 7px #3ecf63) drop-shadow(0 0 2px #3ecf63); }
+.stop-stage.bad img.piece { filter: drop-shadow(0 0 6px #ff4d4d) drop-shadow(0 0 2px #ff4d4d); }
+.stop-verdict { height: 36px; margin: 20px 0 0; color: var(--yellow); font-size: 28px; font-weight: 800; font-style: italic; text-align: center; }
+.stop-verdict.ok { color: #1fa84a; }
+.stop-verdict.bad { color: #e03131; }
+.stop-dots { display: flex; gap: 10px; height: 18px; margin-top: 8px; }
+.stop-dots i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(0,0,0,.3); }
+.stop-dots i.ok { background: #1fa84a; border-color: #1fa84a; }
+.stop-dots i.bad { background: #e03131; border-color: #e03131; }
+.stop-btn { margin-top: 20px; width: 74%; padding: 13px 0; border: 0; border-radius: 14px; background: var(--yellow); color: #111; font-size: 28px; font-weight: 800; font-style: italic; letter-spacing: .04em; cursor: pointer; box-shadow: 0 5px 0 #b88a00; }
+.stop-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #b88a00; }
+.stop-btn:disabled { opacity: .45; }
+
+/* fundo claro: os produtos aparecem melhor, como em foto de catálogo */
+body[data-settings-page="stop"] #screen-game { background: linear-gradient(#f4f4f3, #dcdcda); }

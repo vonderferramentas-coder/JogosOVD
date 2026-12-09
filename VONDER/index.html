@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#FDBE0F">
+<title>Jogos VONDER</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="settings.css?v=7">
+<script src="totem-scale.js"></script>
+<script src="pwa.js" defer></script>
+<link rel="stylesheet" href="fonts.css">
+</head>
+<body data-settings-page="home">
+<div class="app-frame">
+
+  <section id="screen-select" class="screen active">
+    <img class="intro-top" src="assets/screens/abertura_top.png" alt="">
+    <div class="select-box">
+      <h1 class="select-title">ESCOLHA SEU JOGO!</h1>
+      <p class="select-subtitle">Desafie sua mente e concorra a brindes VONDER!</p>
+
+      <a class="game-card" data-game="memoryEnabled" href="jogo-da-memoria/index.html">
+        <span class="game-icon"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="11" height="14" rx="2"/><path d="M9 3h10a2 2 0 0 1 2 2v12"/></svg></span>
+        <span class="game-text">
+          <span class="game-name">Jogo da Memória</span>
+          <span class="game-desc">Encontre todos os pares e vença o tempo.</span>
+        </span>
+        <svg class="game-arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+      </a>
+
+      <a class="game-card" data-game="wordSearchEnabled" href="caca-palavras/index.html">
+        <span class="game-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg></span>
+        <span class="game-text">
+          <span class="game-name">Caça-Palavras</span>
+          <span class="game-desc">Ache as palavras escondidas na grade.</span>
+        </span>
+        <svg class="game-arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+      </a>
+
+      <a class="game-card" data-game="quizEnabled" href="quiz/index.html">
+        <span class="game-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><path d="M12 17h.01"/></svg></span>
+        <span class="game-text">
+          <span class="game-name">Quiz VONDER</span>
+          <span class="game-desc">Responda 3 perguntas sobre a marca.</span>
+        </span>
+        <svg class="game-arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+      </a>
+
+      <a class="game-card" data-game="trueFalseEnabled" href="verdadeiro-ou-falso/index.html">
+        <span class="game-icon"><svg viewBox="0 0 24 24"><path d="m3 12 3.5 3.5L13 8"/><path d="m15 14 6 6m0-6-6 6"/></svg></span>
+        <span class="game-text">
+          <span class="game-name">Verdadeiro ou Falso</span>
+          <span class="game-desc">Desvende mitos sobre ferramentas.</span>
+        </span>
+        <svg class="game-arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+      </a>
+
+      <a class="game-card" data-game="linkPairsEnabled" href="ligue-os-pares/index.html">
+        <span class="game-icon"><svg viewBox="0 0 24 24"><path d="M9 3v5m6-5v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></svg></span>
+        <span class="game-text">
+          <span class="game-name">Ligue os Pares</span>
+          <span class="game-desc">Conecte cada produto ao seu par.</span>
+        </span>
+        <svg class="game-arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+      </a>
+
+      <a class="game-card" data-game="categoryEnabled" href="agrupe-por-categoria/index.html">
+        <span class="game-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></span>
+        <span class="game-text">
+          <span class="game-name">Bancada Organizada</span>
+          <span class="game-desc">Coloque cada produto no grupo certo.</span>
+        </span>
+        <svg class="game-arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+      </a>
+
+      <a class="game-card" data-game="stopEnabled" href="pausa-certa/index.html">
+        <span class="game-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg></span>
+        <span class="game-text">
+          <span class="game-name">Pausa Certa</span>
+          <span class="game-desc">Pare o giro no momento exato.</span>
+        </span>
+        <svg class="game-arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+      </a>
+
+      <a class="game-card" data-game="tapEnabled" href="toque-relampago/index.html">
+        <span class="game-icon"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></span>
+        <span class="game-text">
+          <span class="game-name">Toque Relâmpago</span>
+          <span class="game-desc">Acerte o máximo de alvos.</span>
+        </span>
+        <svg class="game-arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="stripe-bar"></div>
+  </section>
+
+</div>
+<script src="settings.js?v=18"></script>
+<script src="intro.js?v=11" defer></script>
+<script src="visitor.js?v=5"></script>
+</body>
+</html>

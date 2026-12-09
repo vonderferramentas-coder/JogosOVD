@@ -1,0 +1,17 @@
+{
+  "name": "Jogos FG",
+  "short_name": "Jogos FG",
+  "description": "Jogos interativos da FG para totens.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#004e32",
+  "theme_color": "#004e32",
+  "icons": [{
+    "src": "assets/screens/logo-fg.png",
+    "sizes": "900x840",
+    "type": "image/png",
+    "purpose": "any"
+  }]
+}

@@ -429,18 +429,6 @@ body {
 
 .config-btn-ghost:active { background: #E2E2E2; transform: scale(0.96); }
 
-/* ---------- VIDEO DE ATRACAO ---------- */
-#screen-video {
-  background: var(--black);
-  justify-content: center;
-}
-
-.attract-video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
 
 /* ---------- TEMPO DE JOGO SOBRE A ARTE DA ABERTURA ----------
    A arte jogototem.png tem "30 segundos" rasterizado. A mascara cobre

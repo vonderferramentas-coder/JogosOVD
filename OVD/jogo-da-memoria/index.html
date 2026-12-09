@@ -11,7 +11,7 @@
 
   <!-- TELA 1: ABERTURA -->
   <section id="screen-intro" class="screen active" style="background-image:url('../assets/screens/jogototem.png');">
-    <a class="back-link" href="../" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="back-link" href="../index.html" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <button id="btn-config-open" class="hit-area" aria-label="Abrir configurações"></button>
     <div class="intro-tempo-mask" aria-hidden="true"></div>
     <div id="intro-tempo" class="intro-tempo">30 segundos</div>
@@ -42,15 +42,6 @@
         <p class="config-hint">As cartas ficam viradas para cima nesse tempo, antes do jogo começar.</p>
       </div>
 
-      <div class="config-field">
-        <div class="config-label">
-          <span>Tempo de inatividade</span>
-          <span class="config-value" id="val-inatividade">180s</span>
-        </div>
-        <input type="range" class="config-range" id="rng-inatividade" min="30" max="600" step="10">
-        <p class="config-hint">Sem nenhum toque nesse tempo, o totem exibe o vídeo de atração. Qualquer toque encerra o vídeo.</p>
-      </div>
-
       <div class="config-actions">
         <button id="btn-config-cancel" class="config-btn config-btn-ghost">CANCELAR</button>
         <button id="btn-config-save" class="config-btn">SALVAR</button>
@@ -60,7 +51,7 @@
 
   <!-- TELA 3: JOGO -->
   <section id="screen-game" class="screen">
-    <a class="back-link" href="../" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="back-link" href="../index.html" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <div class="timer-pill">
       <span class="timer-icon">⏱</span>
       <span id="timer-label" class="timer-label" hidden>MEMORIZE</span>
@@ -83,13 +74,8 @@
     <button id="btn-finish-lose" class="hit-area" aria-label="Finalizar"></button>
   </section>
 
-  <!-- TELA 6: VÍDEO DE ATRAÇÃO (inatividade) -->
-  <section id="screen-video" class="screen">
-    <video id="attract-video" class="attract-video" src="../assets/video/atracao.mp4" muted loop playsinline preload="none"></video>
-  </section>
-
 </div>
-<script src="../assets/js/global-config.js"></script>
+
 <script src="script.js"></script>
 </body>
 </html>

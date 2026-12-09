@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#FDBE0F">
+<title>Verdadeiro ou Falso VONDER</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../quiz/style.css?v=2">
+<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="../settings.css?v=7">
+<script src="../totem-scale.js"></script>
+<script src="../pwa.js" defer></script>
+<link rel="stylesheet" href="../theme.css?v=27">
+<link rel="stylesheet" href="../gate.css?v=1">
+<link rel="stylesheet" href="../fonts.css">
+</head>
+<body data-settings-page="truefalse">
+<div class="app-frame">
+
+  <!-- TELA 1: ABERTURA -->
+  <section id="screen-intro" class="screen active">
+    <a class="back-link" href="../index.html">‹ Voltar</a>
+    <img class="intro-top" src="../assets/screens/abertura_top.png" alt="">
+    <div class="intro-box">
+      <h1 class="intro-title">BEM-VINDO!</h1>
+      <p class="intro-subtitle">Afirmações rápidas para<br>desmontar mitos sobre ferramentas!</p>
+      <button id="btn-start" class="btn-yellow">Vamos jogar!</button>
+      <div class="intro-rules">
+        <p id="tf-count-rule"><span class="rule-icon ic ic-help"></span> Julgue 5 afirmações.</p>
+        <p id="tf-prize-rule"><span class="rule-icon ic ic-trophy"></span> Acerte 100% para garantir o brinde!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TELA 2: JOGO -->
+  <section id="screen-game" class="screen">
+    <a class="back-link" href="../index.html">‹ Voltar</a>
+    <div id="dots" class="dots" role="img"></div>
+
+    <div class="panel question-panel">
+      <img id="question-img" class="question-img" alt="">
+      <p id="question-text" class="question-text"></p>
+    </div>
+
+    <div class="tf-buttons">
+      <button class="tf-btn" data-answer="true"><span class="ic ic-check"></span>VERDADEIRO</button>
+      <button class="tf-btn" data-answer="false"><span class="ic ic-x"></span>FALSO</button>
+    </div>
+
+    <div id="feedback" class="panel feedback" aria-live="polite">
+      <strong id="feedback-title"></strong>
+      <p id="feedback-text"></p>
+      <button id="btn-next" class="btn-yellow">Próxima</button>
+    </div>
+
+    <div class="stripe-bar"></div>
+    <img class="footer-logo" src="../assets/screens/footer_logo_preto.png" alt="É bom trabalhar com VONDER">
+  </section>
+
+  <!-- TELA 3: VITÓRIA -->
+  <section id="screen-win" class="screen" style="background-image:url('../assets/screens/ganhou.jpg');">
+    <div class="result-overlay">
+      <h2>PARABÉNS!</h2>
+      <h3>VOCÊ COMPLETOU O DESAFIO!</h3>
+      <strong>BRINDE GARANTIDO</strong>
+      <p id="win-result-text"></p>
+    </div>
+    <button id="btn-finish-win" class="hit-area" aria-label="Finalizar"></button>
+  </section>
+
+  <!-- TELA 4: DERROTA -->
+  <section id="screen-lose" class="screen" style="background-image:url('../assets/screens/perdeu.jpg');">
+    <div class="result-overlay">
+      <h2>AH, QUE PENA!</h2>
+      <h3>NÃO FOI DESSA VEZ!</h3>
+      <p id="lose-result-text"></p>
+    </div>
+    <button id="btn-finish-lose" class="hit-area" aria-label="Finalizar"></button>
+  </section>
+
+</div>
+<script src="../settings.js?v=18"></script>
+<script src="../intro.js?v=11" defer></script>
+<script src="../visitor.js?v=5"></script>
+<script src="../pool.js?v=1"></script>
+<script src="../sound.js?v=1"></script>
+<script src="../gate.js?v=3"></script>
+<script src="script.js?v=20"></script>
+</body>
+</html>

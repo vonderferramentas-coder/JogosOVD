@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#FDBE0F">
+<title>Toque Relâmpago VONDER</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../quiz/style.css?v=2">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../settings.css?v=7">
+<script src="../totem-scale.js"></script>
+<script src="../pwa.js" defer></script>
+<link rel="stylesheet" href="../theme.css?v=27">
+<link rel="stylesheet" href="../gate.css?v=1">
+<link rel="stylesheet" href="../fonts.css">
+</head>
+<body data-settings-page="tap">
+<div class="app-frame">
+
+  <!-- TELA 1: ABERTURA + RANKING -->
+  <section id="screen-intro" class="screen active">
+    <a class="back-link" href="../index.html">‹ Voltar</a>
+    <img class="intro-top" src="../assets/screens/abertura_top.png" alt="">
+    <div class="intro-box">
+      <h1 class="game-logo"><img src="logo.svg" alt="Toque Relâmpago"></h1>
+      <p class="intro-subtitle">Toque nos produtos antes que sumam!</p>
+      <ul class="points">
+        <li><span class="art"><span class="target"><img src="../assets/cards/parafusadeira.png" alt=""></span></span>Produto<b>+1</b></li>
+        <li><span class="art"><span class="target alvin"><img src="../assets/cards/alvin_premio.png" alt=""><i></i><i></i><i></i><i></i></span></span>Alvin<b>+5</b></li>
+        <li class="bad"><span class="art"><span class="target danger"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20zM12 10v4M12 17h.01"/></svg></span></span>Perigo<b>-2</b></li>
+      </ul>
+      <div class="intro-rules">
+        <p id="tap-time-rule"><span class="rule-icon ic ic-time"></span> Você terá 20 segundos.</p>
+        <p id="tap-prize-rule"><span class="rule-icon ic ic-trophy"></span> Faça 15 pontos para garantir o brinde!</p>
+      </div>
+      <button id="btn-start" class="btn-yellow">Vamos jogar!</button>
+      <h2 class="ranking-title">TOP 5</h2>
+      <ol id="ranking" class="ranking"></ol>
+    </div>
+  </section>
+
+  <!-- TELA 2: JOGO -->
+  <section id="screen-game" class="screen">
+    <a class="back-link" href="../index.html">‹ Voltar</a>
+    <div class="timer-pill">
+      <span class="timer-icon ic ic-time"></span>
+      <span id="timer-text">00:20</span>
+    </div>
+    <p class="score">PONTOS <strong id="score">0</strong></p>
+    <p id="record" class="record"></p>
+    <div id="grid" class="grid"></div>
+    <div class="legend">
+      <span>Produto <b>+1</b></span><span>Alvin <b>+5</b></span><span class="bad">Perigo <b>-2</b></span>
+    </div>
+    <div id="countdown" class="countdown" hidden></div>
+    <div class="stripe-bar"></div>
+    <img class="footer-logo" src="../assets/screens/footer_logo_preto.png" alt="É bom trabalhar com VONDER">
+  </section>
+
+  <!-- TELA 3: INICIAIS PARA O RANKING -->
+  <section id="screen-name" class="screen">
+    <h2 class="name-title">VOCÊ ENTROU NO TOP 5!</h2>
+    <p class="name-score" id="name-score"></p>
+    <p class="name-help" id="name-help">Digite 3 letras</p>
+    <div class="slots"><span></span><span></span><span></span></div>
+    <div id="keys" class="keys"></div>
+    <button id="btn-save" class="btn-yellow" disabled>Salvar</button>
+    <button id="btn-skip" class="btn-skip">Pular</button>
+  </section>
+
+  <!-- TELA 4: VITÓRIA -->
+  <section id="screen-win" class="screen" style="background-image:url('../assets/screens/ganhou.jpg');">
+    <div class="result-overlay">
+      <h2>PARABÉNS!</h2>
+      <h3>VOCÊ COMPLETOU O DESAFIO!</h3>
+      <strong>BRINDE GARANTIDO</strong>
+      <p id="win-result-text"></p>
+    </div>
+    <button id="btn-finish-win" class="hit-area" aria-label="Finalizar"></button>
+  </section>
+
+  <!-- TELA 5: DERROTA -->
+  <section id="screen-lose" class="screen" style="background-image:url('../assets/screens/perdeu.jpg');">
+    <div class="result-overlay">
+      <h2>AH, QUE PENA!</h2>
+      <h3>NÃO FOI DESSA VEZ!</h3>
+      <p id="lose-result-text"></p>
+    </div>
+    <button id="btn-finish-lose" class="hit-area" aria-label="Finalizar"></button>
+  </section>
+
+</div>
+<script src="../settings.js?v=18"></script>
+<script src="../intro.js?v=11" defer></script>
+<script src="../visitor.js?v=5"></script>
+<script src="../sound.js?v=1"></script>
+<script src="../gate.js?v=3"></script>
+<script src="../time-up.js"></script>
+<script src="script.js?v=20"></script>
+</body>
+</html>

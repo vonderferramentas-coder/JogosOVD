@@ -1,0 +1,118 @@
+/* Padrão visual dos jogos, o mesmo do menu. Carregado depois do CSS de cada jogo. */
+:root { --card: #181816; --line: #2e2e2a; --muted: #a8a8a0; --dark: #0c0c0b; --dark-2: #181816; }
+
+#screen-game, .intro-box { background: #0c0c0b; }
+
+.panel, .intro-rules, .option, .link-item, .card-back, .word-list li {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background-color: var(--card);
+}
+.card-back { border-radius: 10px; }
+.option:active { border-color: var(--yellow); }
+.link-item.done { border-color: #3ecf63; }
+.link-item.wrong { border-color: #ff4d4d; background-color: #3a1616; }
+.link-item.selected { border-color: var(--yellow); background-color: #2a2610; }
+.option.correct { background-color: var(--green); border-color: var(--green); }
+.option.wrong { background-color: var(--red); border-color: var(--red); }
+.card.flipped .card-back, .card.matched .card-back { border-color: transparent; }
+
+.word-list li { color: #fff; }
+.word-list li.found { color: var(--muted); border-color: var(--yellow); background-color: transparent; }
+
+.btn-yellow { border-radius: 12px; }
+.back-link { background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.12); }
+
+.app-frame .intro-rules p,
+.app-frame .header-text p,
+.app-frame .feedback p,
+.app-frame .link-hint { font-style: normal; font-weight: 400; color: var(--muted); }
+.app-frame .intro-rules p { color: #d6d6ce; font-size: 14px; }
+.app-frame .header-text p { font-size: 11px; }
+
+/* Ícones de traço (no lugar dos emojis) */
+.ic { display: flex; align-items: center; justify-content: center; font-size: 0; flex: 0 0 auto; }
+.ic::before {
+  content: '';
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  -webkit-mask: var(--ic) center / contain no-repeat;
+  mask: var(--ic) center / contain no-repeat;
+}
+.rule-icon.ic { color: var(--yellow); }
+.search-icon.ic { color: #111; }
+.search-icon.ic::before { width: 22px; height: 22px; }
+.tf-btn .ic::before { width: 38px; height: 38px; }
+.ic-time { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2713%27%20r%3D%278%27/%3E%3Cpath%20d%3D%27M12%209v4l3%202M9%202h6%27/%3E%3C/svg%3E"); }
+.ic-trophy { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M8%204h8v6a4%204%200%200%201-8%200zM8%206H4v1a4%204%200%200%200%204%204m8-5h4v1a4%204%200%200%201-4%204M12%2014v4m-4%203h8%27/%3E%3C/svg%3E"); }
+.ic-help { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%279%27/%3E%3Cpath%20d%3D%27M9.5%209.5a2.5%202.5%200%201%201%203.5%202.3c-.7.3-1%20.9-1%201.7M12%2017h.01%27/%3E%3C/svg%3E"); }
+.ic-search { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2711%27%20cy%3D%2711%27%20r%3D%277%27/%3E%3Cpath%20d%3D%27m16.5%2016.5%204.5%204.5%27/%3E%3C/svg%3E"); }
+.ic-idea { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M9%2018h6m-5%203h4M12%203a6%206%200%200%200-3.5%2010.9c.4.3.5.7.5%201.1h6c0-.4.1-.8.5-1.1A6%206%200%200%200%2012%203z%27/%3E%3C/svg%3E"); }
+.ic-check { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27m4%2012.5%205%205L20%206.5%27/%3E%3C/svg%3E"); }
+.ic-x { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27m6%206%2012%2012M18%206%206%2018%27/%3E%3C/svg%3E"); }
+
+.app-frame .intro-subtitle { color: var(--muted); font-style: normal; font-weight: 400; font-size: 16px; }
+
+/* Aviso de fim de tempo (time-up.js) */
+.time-up { position: absolute; inset: 0; z-index: 25; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.82); color: var(--yellow); font-size: 74px; font-weight: 700; line-height: 1.05; text-align: center; }
+.time-up span { white-space: nowrap; animation: time-up .35s ease-out; }
+@keyframes time-up { from { transform: scale(1.8); opacity: 0; } }
+
+/* Rodapé amarelo com o logo preto */
+.footer-logo { width: 100%; height: 84px; padding: 20px 0; flex: 0 0 auto; object-fit: contain; background: var(--yellow); }
+/* cancela o espaçamento da tela só entre a faixa e o rodapé */
+.stripe-bar + .footer-logo { margin: calc(-1 * var(--gap, 0px)) 0 0; }
+body[data-settings-page] #screen-game { row-gap: var(--gap, 0px); }
+body[data-settings-page="quiz"], body[data-settings-page="truefalse"], body[data-settings-page="tap"] { --gap: 17px; }
+body[data-settings-page="memory"] { --gap: 28px; }
+body[data-settings-page="stop"] { --gap: 6px; }
+body[data-settings-page="wordsearch"] { --gap: 11px; }
+
+/* Texto das telas de resultado, direto sobre a arte, entre o logo e o mascote */
+.result-overlay { position: absolute; left: 9%; right: 9%; top: 12.5%; display: flex; flex-direction: column; align-items: center; text-align: center; color: #fff; }
+.result-overlay h2 { margin: 0; color: var(--yellow); font-size: 56px; line-height: 1; white-space: nowrap; }
+.result-overlay h3 { margin: 6px 0 0; font-size: 27px; line-height: 1.1; white-space: nowrap; }
+.result-overlay p { margin: 14px 0 0; font-size: 19px; line-height: 1.15; white-space: pre-line; color: #fff; }
+
+/* "Vamos jogar!": pula e brilha para chamar quem passa */
+#btn-start { position: relative; overflow: hidden; animation: start-bounce 1.8s ease-in-out infinite; }
+#btn-start::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .6) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: start-shine 2.6s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes start-bounce { 0%, 50%, 74%, 100% { transform: translateY(0); } 28% { transform: translateY(-9px); } 62% { transform: translateY(-4px); } }
+@keyframes start-shine { 0% { transform: translateX(-120%); } 45%, 100% { transform: translateX(120%); } }
+@media (prefers-reduced-motion: reduce) { #btn-start, #btn-start::after { animation: none; } }
+
+/* ---------- ABERTURA: logo, nome do jogo, painel, Alvin e QR/redes ---------- */
+.intro-logo { position: absolute; z-index: 3; left: 50%; top: 20px; width: 150px; transform: translateX(-50%); pointer-events: none; }
+.intro-logo.small { top: 38px; width: 190px; }
+.intro-gametitle { position: absolute; z-index: 3; left: 0; width: 100%; top: 98px; text-align: center; font-style: italic; text-transform: uppercase; line-height: .95; pointer-events: none; }
+.intro-gametitle b, .intro-gametitle span { display: block; color: #111; font-weight: 900; font-size: 50px; -webkit-text-stroke: 2px #111; }
+.intro-compact #screen-intro { background: url("assets/screens/abertura_top.png") center / cover no-repeat; }
+.intro-compact .intro-top { display: none; }
+.intro-compact #screen-intro .intro-box { flex: 0 0 auto; margin: 208px 0 0; width: calc(100% - 72px); position: relative; z-index: 4; border-radius: 26px; padding: 18px 12px 20px; }
+.intro-alvin { position: absolute; z-index: 2; right: 0; bottom: 0; width: 295px; height: 262px; background-repeat: no-repeat; background-size: 295px auto; background-position: top right; pointer-events: none; }
+.intro-follow { position: absolute; z-index: 3; left: 24px; bottom: 44px; width: 128px; display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; }
+.intro-qrwrap { position: relative; width: 100px; height: 100px; padding: 6px; box-sizing: content-box; background: #fff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,.2); }
+.intro-qr { width: 100px; height: 100px; display: block; }
+.intro-qr-icon { position: absolute; left: 50%; top: 50%; width: 23px; height: 23px; transform: translate(-50%,-50%); border: 2px solid #fff; border-radius: 50%; box-sizing: content-box; }
+.intro-follow p { margin: 0; font-size: 13px; font-weight: 800; font-style: normal; color: #111; letter-spacing: .05em; }
+.intro-follow span { font-size: 12px; font-weight: 700; font-style: normal; color: rgba(17,17,17,.75); }
+
+/* Botão voltar: redondo, só com a seta. O texto continua no HTML para leitores de tela. */
+.app-frame .back-link {
+  width: 40px; height: 40px; padding: 0; box-sizing: border-box;
+  font-size: 0; color: transparent; overflow: hidden; white-space: nowrap;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,.55) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M14.5 5.5 8 12l6.5 6.5'/></svg>") center / 22px 22px no-repeat;
+}
+
+/* Abertura: botão e cartão de dicas com a mesma largura */
+.intro-compact .intro-rules, .intro-compact #btn-start { width: 100%; box-sizing: border-box; }
